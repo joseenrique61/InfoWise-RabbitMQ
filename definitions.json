@@ -2,7 +2,7 @@
   "users": [
     {
       "name": "guest",
-      "password_hash": "Bm1yQ+8sA+t6yZ0A/Q+6+3Q+8sA+t6yZ0A/Q+6+3",
+      "password_hash": "15pgEv/qHLLFqIjMte84Wr/v0VBFFPtlpGSLiJe8bZKhPivt",
       "hashing_algorithm": "rabbit_password_hashing_sha256",
       "tags": "administrator"
     }

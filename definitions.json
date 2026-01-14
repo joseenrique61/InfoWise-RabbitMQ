@@ -1,0 +1,62 @@
+{
+  "users": [
+    {
+      "name": "guest",
+      "password_hash": "Bm1yQ+8sA+t6yZ0A/Q+6+3Q+8sA+t6yZ0A/Q+6+3",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": "administrator"
+    }
+  ],
+  "vhosts": [
+    { "name": "/" },
+    { "name": "bxrlwfgp" }
+  ],
+  "permissions": [
+    {
+      "user": "guest",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    },
+    {
+      "user": "guest",
+      "vhost": "bxrlwfgp",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ],
+  "queues": [
+    {
+      "name": "articles_to_process",
+      "vhost": "bxrlwfgp",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    }
+  ],
+  "exchanges": [
+    {
+      "name": "infowise.news_exchange",
+      "vhost": "bxrlwfgp",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {
+        "x-delayed-exchange": false
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "source": "infowise.news_exchange",
+      "vhost": "bxrlwfgp",
+      "destination": "articles_to_process",
+      "destination_type": "queue",
+      "routing_key": "process_news",
+      "arguments": {}
+    }
+  ]
+}
